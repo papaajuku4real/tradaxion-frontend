@@ -238,7 +238,7 @@ export function AccountStatement() {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
         <div>
-          <h1 style={{ fontSize: '1.375rem', fontWeight: 700, color: 'hsl(40 6% 95%)', marginBottom: 3 }}>Account Statement</h1>
+          <h1 style={{ fontSize: '1.375rem', fontWeight: 700, color: 'hsl(40 6% 95%)', marginBottom: 3 }}>Transaction History</h1>
           <p style={{ fontSize: 13, color: 'hsl(240 5% 55%)' }}>Full history of your deposits, withdrawals and trades</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>

@@ -843,7 +843,7 @@ export function TradeDetail() {
         {[
           { label: 'Assets',        icon: Briefcase,         path: '/dashboard/portfolio' },
           { label: 'Trade',         icon: CandlestickChart,  path: '/dashboard/trade',       active: true },
-          { label: 'Closed Trades', icon: FileClock,         path: '/dashboard/closed-trades' },
+          { label: 'Closed Trades', icon: FileClock,         path: '/dashboard/trade-history' },
           { label: 'Star',          icon: Star,              path: '/dashboard/markets?tab=Favourites' },
         ].map(item => {
           const Icon = item.icon

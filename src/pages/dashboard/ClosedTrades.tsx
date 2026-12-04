@@ -20,7 +20,7 @@ export function ClosedTrades() {
     <div className="p-4 md:p-6 max-w-[1400px] mx-auto overflow-x-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 style={{ fontSize: '1.375rem', fontWeight: 700, color: 'hsl(40 6% 95%)', marginBottom: 3 }}>Closed Trades</h1>
+          <h1 style={{ fontSize: '1.375rem', fontWeight: 700, color: 'hsl(40 6% 95%)', marginBottom: 3 }}>Trade History</h1>
           <p style={{ fontSize: 13, color: 'hsl(240 5% 55%)' }}>Your trade history and results</p>
         </div>
         <button

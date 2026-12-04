@@ -10,7 +10,7 @@ import {
   Activity, Copy, Bot, Zap, Download, ArrowUpRight, Menu, LogOut,
   Bell, Settings, Building2, CandlestickChart, UserCircle2, KeyRound,
   SlidersHorizontal, ShieldCheck, CreditCard, Globe, Lock, HelpCircle,
-  ChevronRight as ChevronRight2, Clock, HeadphonesIcon, ShieldOff, Pickaxe, Landmark, Radio,
+  ChevronRight as ChevronRight2, Clock, History, ReceiptText, HeadphonesIcon, ShieldOff, Pickaxe, Landmark, Radio,
 } from 'lucide-react'
 
 const NAV = [
@@ -18,8 +18,14 @@ const NAV = [
     section: 'OVERVIEW',
     items: [
       { label: 'Dashboard',         path: '/dashboard',                   icon: LayoutDashboard },
-      { label: 'Account Statement', path: '/dashboard/statement',         icon: FileText },
       { label: 'Trade',             path: '/dashboard/trade',             icon: CandlestickChart, badge: { label: 'Live', color: '#60a5fa', bg: 'rgba(96,165,250,0.12)' } },
+    ],
+  },
+  {
+    section: 'HISTORY',
+    items: [
+      { label: 'Trade History',       path: '/dashboard/trade-history', icon: History },
+      { label: 'Transaction History', path: '/dashboard/statement',     icon: ReceiptText },
     ],
   },
   {

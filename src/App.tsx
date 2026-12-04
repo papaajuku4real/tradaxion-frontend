@@ -180,6 +180,7 @@ function App() {
         <Route path="trade"        element={<TradingMarkets />} />
         <Route path="trade/:symbol" element={<TradeDetail />} />
         <Route path="closed-trades" element={<ClosedTrades />} />
+        <Route path="trade-history" element={<ClosedTrades />} />
         <Route path="plans"        element={<InvestmentPlans />} />
         <Route path="portfolio"    element={<MyPortfolio />} />
         <Route path="performance"  element={<PerformanceHistory />} />
