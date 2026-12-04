@@ -1393,7 +1393,7 @@ function PrincipalDashboardInner() {
                               value={emailInput}
                               onChange={e => { setEmailInput(e.target.value); setEmailError('') }}
                               onKeyDown={e => { if (e.key === 'Enter') applyEmail() }}
-                              placeholder="support@qaventramarkets.com"
+                              placeholder="support@tradaxion.com"
                               style={{
                                 width: '100%', height: 46, paddingLeft: 38, paddingRight: 14,
                                 borderRadius: 11, fontSize: 13,

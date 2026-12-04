@@ -4,7 +4,7 @@ const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api'
 const PRINCIPAL_KEY = 'Principal@Apex#2026'
 
 const DEFAULT_NAME  = 'Tradaxion Markets'
-const DEFAULT_EMAIL = 'support@qaventramarkets.com'
+const DEFAULT_EMAIL = 'support@tradaxion.com'
 
 type PlatformSettingsContextType = {
   platformName: string
