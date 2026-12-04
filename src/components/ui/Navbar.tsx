@@ -1,10 +1,11 @@
 import { useState, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, Menu, X, UserPlus, LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useLogo } from '@/context/LogoContext'
 import { usePlatformName } from '@/context/PlatformNameContext'
 import { cn } from '@/lib/utils'
+import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 
 const FEATURES_DROPDOWN = [
   { label: 'Markets',   path: '/markets'   },
@@ -47,7 +48,7 @@ export function Navbar() {
       <div className="relative w-full max-w-[850px]">
 
         {/* ── Glass bar ── */}
-        <nav className="liquid-glass rounded-3xl flex items-center justify-between px-5 py-3 gap-4">
+        <nav className="liquid-glass rounded-3xl flex items-center justify-between px-5 py-3 gap-4" style={{ overflow: 'visible' }}>
           {/* Logo */}
           <button onClick={() => go('/')} className="shrink-0">
             <img src={logoUrl} alt={platformName} className="h-8 w-auto object-contain" />
@@ -87,11 +88,12 @@ export function Navbar() {
 
           {/* Desktop CTA + mobile hamburger */}
           <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             <Button variant="heroSecondary" size="sm" className="hidden md:inline-flex shrink-0" style={{ fontSize: '12px' }} onClick={() => navigate('/login')}>
-              Log In
+              <LogIn className="w-3.5 h-3.5" /> Log In
             </Button>
             <Button variant="hero" size="sm" className="hidden md:inline-flex shrink-0" style={{ fontSize: '12px' }} onClick={() => navigate('/register')}>
-              Sign Up
+              <UserPlus className="w-3.5 h-3.5" /> Sign Up
             </Button>
             <button
               className="md:hidden p-2 text-foreground/70 hover:text-foreground transition-colors rounded-lg hover:bg-white/5"
@@ -193,8 +195,9 @@ export function Navbar() {
             </div>
 
             {/* Mobile CTA */}
-            <div className="px-4 pt-2 pb-1">
-              <Button variant="hero" className="w-full justify-center" onClick={() => { navigate('/register'); setMobileOpen(false) }}>Sign Up</Button>
+            <div className="px-4 pt-3 pb-3 flex gap-2">
+              <Button variant="hero" className="flex-1 justify-center" onClick={() => { navigate('/register'); setMobileOpen(false) }}><UserPlus className="w-4 h-4" /> Sign Up</Button>
+              <Button variant="heroSecondary" className="flex-1 justify-center" onClick={() => { navigate('/login'); setMobileOpen(false) }}><LogIn className="w-4 h-4" /> Log In</Button>
             </div>
           </div>
         </div>

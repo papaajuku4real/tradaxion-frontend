@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, UserPlus, LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Navbar } from '@/components/ui/Navbar'
 import { cn } from '@/lib/utils'
@@ -112,7 +112,8 @@ export function HeroSection() {
             Access global markets with powerful tools, real-time data, and a platform built for both beginners and professionals. Start trading with confidence today.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
-            <Button variant="hero" onClick={() => navigate('/register')}>Get Started</Button>
+            <Button variant="hero" onClick={() => navigate('/register')}><UserPlus className="w-4 h-4" /> Sign Up</Button>
+            <Button variant="heroSecondary" onClick={() => navigate('/login')}><LogIn className="w-4 h-4" /> Log In</Button>
           </div>
         </div>
 
