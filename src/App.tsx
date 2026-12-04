@@ -37,6 +37,7 @@ import { AccountStatement } from '@/pages/dashboard/AccountStatement'
 import { InvestmentPlans } from '@/pages/dashboard/InvestmentPlans'
 import { MyPortfolio } from '@/pages/dashboard/MyPortfolio'
 import { PerformanceHistory } from '@/pages/dashboard/PerformanceHistory'
+import { ClosedTrades } from '@/pages/dashboard/ClosedTrades'
 import { LiveMarkets } from '@/pages/dashboard/LiveMarkets'
 import { CopyTrading } from '@/pages/dashboard/CopyTrading'
 import { AITradingBots } from '@/pages/dashboard/AITradingBots'
@@ -178,6 +179,7 @@ function App() {
         <Route path="statement"    element={<AccountStatement />} />
         <Route path="trade"        element={<TradingMarkets />} />
         <Route path="trade/:symbol" element={<TradeDetail />} />
+        <Route path="closed-trades" element={<ClosedTrades />} />
         <Route path="plans"        element={<InvestmentPlans />} />
         <Route path="portfolio"    element={<MyPortfolio />} />
         <Route path="performance"  element={<PerformanceHistory />} />

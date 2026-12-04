@@ -841,7 +841,7 @@ export function TradeDetail() {
         flexShrink: 0,
       }}>
         {[
-          { label: 'Assets',        icon: Briefcase,         path: '/dashboard/assets' },
+          { label: 'Assets',        icon: Briefcase,         path: '/dashboard/portfolio' },
           { label: 'Trade',         icon: CandlestickChart,  path: '/dashboard/trade',       active: true },
           { label: 'Closed Trades', icon: FileClock,         path: '/dashboard/closed-trades' },
           { label: 'Star',          icon: Star,              path: '/dashboard/markets?tab=Favourites' },

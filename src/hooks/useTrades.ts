@@ -100,6 +100,7 @@ export function useTrades() {
   const [trades,    setTrades]    = useState<Trade[]>([])
   const [loading,   setLoading]   = useState(false)
   const [error,     setError]     = useState<string | null>(null)
+  const [loaded,    setLoaded]    = useState(false)
   const mountedRef = useRef(true)
 
   const refresh = useCallback(async () => {
@@ -109,6 +110,7 @@ export function useTrades() {
       if (!mountedRef.current) return
       setTrades(list.map(normalizeTrade))
       setError(null)
+      setLoaded(true)
     } catch (err: any) {
       if (!mountedRef.current) return
       setError(err?.message ?? 'Failed to load trades')
@@ -191,7 +193,7 @@ export function useTrades() {
 
   return {
     trades, openList, closedList,
-    loading, error,
+    loading, loaded, error,
     balanceDelta,
     openTrade, clearAll, refresh,
   }
