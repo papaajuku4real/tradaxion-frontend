@@ -32,6 +32,7 @@ export interface AuthUser {
   totalWithdrawals: number
   totalProfit:      number
   emailVerified:    boolean
+  tradingEnabled?:  boolean | null
   createdAt:   string
   lastLoginAt?: string
 }

@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import {
   TrendingUp, TrendingDown, ArrowLeft, ChevronDown,
   Wallet, Clock, DollarSign, AlertCircle, CheckCircle2,
-  CandlestickChart, Briefcase, FileClock, Star,
+  CandlestickChart, Briefcase, FileClock, Star, Lock,
 } from 'lucide-react'
 import { CryptoLogo } from '@/components/ui/CryptoLogo'
 import { useAuth } from '@/context/AuthContext'
@@ -205,6 +205,8 @@ export function TradeDetail() {
   // Balance now lives in the backend User row; it's updated server-side as
   // trades open and resolve. Just read it.
   const effectiveBalance = user?.balance ?? 0
+  // Manual trading is off until an admin enables it for this account.
+  const tradingLocked = !user?.tradingEnabled
 
   // When a trade resolves (goes from open → won/lost), re-fetch the user so
   // the header balance reflects the new amount immediately.
@@ -259,6 +261,10 @@ export function TradeDetail() {
   const tvUrl = chartUrl(sym, chartMode)
 
   async function handlePlace() {
+    if (tradingLocked) {
+      setError('Trading is not enabled on your account. Please contact support.')
+      return
+    }
     const amt = parseFloat(amount)
     if (!amount || isNaN(amt) || amt <= 0) {
       setError('Please enter a valid amount.')
@@ -595,6 +601,34 @@ export function TradeDetail() {
             </div>
           )}
 
+          {/* Locked notice — admin has not enabled trading for this account */}
+          {tradingLocked && (
+            <div style={{
+              display: 'flex', gap: 10, alignItems: 'flex-start',
+              background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.25)',
+              borderRadius: 12, padding: '14px', marginBottom: 20,
+            }}>
+              <Lock size={16} style={{ color: '#f87171', flexShrink: 0, marginTop: 1 }} />
+              <div>
+                <p style={{ fontSize: 13, fontWeight: 700, color: '#fca5a5' }}>Trading is disabled</p>
+                <p style={{ fontSize: 12, color: 'hsl(240 5% 60%)', lineHeight: 1.5, marginTop: 3 }}>
+                  Manual trading isn't enabled on your account yet. Please contact support to activate it.
+                </p>
+              </div>
+            </div>
+          )}
+
+          <fieldset
+            disabled={tradingLocked}
+            aria-disabled={tradingLocked}
+            style={{
+              border: 'none', padding: 0, margin: 0, minWidth: 0,
+              opacity: tradingLocked ? 0.4 : 1,
+              filter: tradingLocked ? 'grayscale(0.7)' : undefined,
+              pointerEvents: tradingLocked ? 'none' : undefined,
+              userSelect: tradingLocked ? 'none' : undefined,
+            }}
+          >
           {/* ── Trade Type ── */}
           <div style={{ marginBottom: 20 }}>
             <p style={{ fontSize: 12, color: 'hsl(240 5% 55%)', fontWeight: 500, marginBottom: 8 }}>
@@ -806,6 +840,7 @@ export function TradeDetail() {
             Trading involves risk. Only invest what you can afford to lose.
             This is a simulated trading interface.
           </p>
+          </fieldset>
 
           {/* ── Open Trades on this symbol ── */}
           <div style={{ marginTop: 24 }}>

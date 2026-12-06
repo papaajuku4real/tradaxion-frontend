@@ -4,7 +4,7 @@ import {
   ArrowLeft, User, Mail, Phone, Globe, Calendar,
   CheckCircle2, Clock, X, DollarSign, Save, Trash2,
   AlertTriangle, Loader2, RefreshCw, ShieldCheck, Ban,
-  KeyRound, Eye, EyeOff, RefreshCcw, Check, WalletCards,
+  KeyRound, Eye, EyeOff, RefreshCcw, Check, WalletCards, LineChart, Lock,
 } from 'lucide-react'
 import { adminApi } from '@/lib/api'
 import { UserTradeHistory } from './UserTradeHistory'
@@ -32,6 +32,7 @@ interface UserDetail {
   totalBonus?:      number
   tradeProgress?:   number
   signalStrength?:  number
+  tradingEnabled?:  boolean | null
   createdAt:        string
   lastLoginAt?:     string
   transactions:     Tx[]
@@ -174,6 +175,24 @@ export function AdminUserDetail() {
   const [walletActing,       setWalletActing]       = useState(false)
   const [walletMsg,          setWalletMsg]          = useState('')
   const [walletErr,          setWalletErr]          = useState('')
+
+  // ── Trading access toggle ──
+  const [tradingSaving,      setTradingSaving]      = useState(false)
+  const [tradingErr,         setTradingErr]         = useState('')
+
+  async function toggleTrading() {
+    if (!id || !user) return
+    const next = !user.tradingEnabled
+    setTradingSaving(true); setTradingErr('')
+    try {
+      await adminApi.post(`/admin/users/${id}/trading`, { enabled: next })
+      setUser(u => u ? { ...u, tradingEnabled: next } : u)
+    } catch (e: any) {
+      setTradingErr(e?.message ?? 'Failed to update trading access.')
+    } finally {
+      setTradingSaving(false)
+    }
+  }
 
   // ── Fetch ──────────────────────────────────────────────────────────────────
   const load = useCallback(async (silent = false) => {
@@ -548,6 +567,37 @@ export function AdminUserDetail() {
           ))}
         </div>
       </div>
+
+      {/* ── TRADING ACCESS (per-user on/off) ── */}
+      {(() => {
+        const on = !!user.tradingEnabled
+        return (
+          <div style={{ background: 'hsl(222 60% 5%)', border: `1px solid ${on ? 'rgba(74,222,128,0.25)' : 'rgba(255,255,255,0.07)'}`, borderRadius: 14, padding: '16px 20px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+            <div style={{ width: 38, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+              background: on ? 'rgba(74,222,128,0.12)' : 'rgba(255,255,255,0.04)', border: `1px solid ${on ? 'rgba(74,222,128,0.3)' : 'rgba(255,255,255,0.08)'}` }}>
+              {on ? <LineChart size={17} style={{ color: '#4ade80' }} /> : <Lock size={16} style={{ color: 'hsl(240 5% 50%)' }} />}
+            </div>
+            <div style={{ flex: 1, minWidth: 200 }}>
+              <p style={{ fontSize: 14, fontWeight: 700, color: 'hsl(40 6% 90%)' }}>
+                Manual Trading <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 800, padding: '2px 7px', borderRadius: 5, letterSpacing: '0.05em',
+                  background: on ? 'rgba(74,222,128,0.14)' : 'rgba(248,113,113,0.12)', color: on ? '#4ade80' : '#f87171' }}>{on ? 'ENABLED' : 'DISABLED'}</span>
+              </p>
+              <p style={{ fontSize: 12, color: 'hsl(240 5% 50%)', marginTop: 3 }}>
+                {on ? 'This user can place trades from the trade screen.' : 'The trade panel is locked for this user. Switch on to let them place trades.'}
+              </p>
+              {tradingErr && <p style={{ fontSize: 12, color: '#f87171', marginTop: 6 }}>{tradingErr}</p>}
+            </div>
+            <button onClick={toggleTrading} disabled={tradingSaving} role="switch" aria-checked={on} aria-label="Manual trading"
+              style={{ position: 'relative', width: 52, height: 28, borderRadius: 999, border: 'none', flexShrink: 0, cursor: tradingSaving ? 'default' : 'pointer',
+                background: on ? '#22c55e' : 'rgba(255,255,255,0.12)', transition: 'background 0.2s', opacity: tradingSaving ? 0.6 : 1 }}>
+              <span style={{ position: 'absolute', top: 3, left: on ? 27 : 3, width: 22, height: 22, borderRadius: '50%', background: '#fff',
+                transition: 'left 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>
+                {tradingSaving && <Loader2 size={12} style={{ color: '#555', animation: 'spin 1s linear infinite' }} />}
+              </span>
+            </button>
+          </div>
+        )
+      })()}
 
       {/* ── CLIENT PASSWORD SECTION ── */}
       <div style={{ background: 'hsl(222 60% 5%)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, overflow: 'hidden', marginBottom: 20 }}>
