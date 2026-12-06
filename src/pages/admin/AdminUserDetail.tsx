@@ -7,6 +7,7 @@ import {
   KeyRound, Eye, EyeOff, RefreshCcw, Check, WalletCards,
 } from 'lucide-react'
 import { adminApi } from '@/lib/api'
+import { UserTradeHistory } from './UserTradeHistory'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -175,9 +176,10 @@ export function AdminUserDetail() {
   const [walletErr,          setWalletErr]          = useState('')
 
   // ── Fetch ──────────────────────────────────────────────────────────────────
-  const load = useCallback(async () => {
+  const load = useCallback(async (silent = false) => {
     if (!id) return
-    setLoading(true); setError('')
+    if (!silent) setLoading(true)
+    setError('')
     try {
       const res = await adminApi.get<{ success: boolean; data: UserDetail }>(`/admin/users/${id}`)
       setUser(res.data)
@@ -450,7 +452,7 @@ export function AdminUserDetail() {
         <button onClick={() => setDeleteModal(true)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 13px', borderRadius: 8, background: 'rgba(248,113,113,0.1)', border: '1px solid rgba(248,113,113,0.25)', color: '#f87171', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
           <Trash2 size={13} /> Delete User
         </button>
-        <button onClick={load} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'hsl(240 5% 55%)', fontSize: 12, cursor: 'pointer' }}>
+        <button onClick={() => load()} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'hsl(240 5% 55%)', fontSize: 12, cursor: 'pointer' }}>
           <RefreshCw size={13} />
         </button>
       </div>
@@ -931,6 +933,9 @@ export function AdminUserDetail() {
           {saveErr && <p style={{ fontSize: 12, color: '#f87171', marginTop: 12 }}>{saveErr}</p>}
         </div>
       </div>
+
+      {/* ── TRADE HISTORY (admin can add trades manually) ── */}
+      <UserTradeHistory userId={user.id} onChanged={() => load(true)} />
 
       {/* ── TRANSACTION HISTORY ── */}
       <div style={{ background: 'hsl(222 60% 5%)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, overflow: 'hidden' }}>
